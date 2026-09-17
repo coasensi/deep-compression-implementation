@@ -65,6 +65,23 @@ def compute_layer_sparsity(weight: torch.Tensor) -> float:
     return zeros / total
 
 
+def build_masks(model):
+    """
+    Boolean keep-masks for all prunable weights, capturing the current
+    nonzero pattern right after pruning. Gradient descent doesn't know a
+    weight was pruned, so its gradient is generally nonzero even when the
+    weight itself is 0 -- without reapplying these masks after every
+    optimizer step, fine-tuning silently un-prunes most of the network.
+    """
+    return {module: (w != 0).clone() for module, w in iter_prunable_weights(model)}
+
+
+def apply_masks(masks):
+    with torch.no_grad():
+        for module, mask in masks.items():
+            module.weight.mul_(mask)
+
+
 def iterative_prune_and_finetune(
     base_model,
     train_loader,
@@ -81,7 +98,7 @@ def iterative_prune_and_finetune(
     for step in range(prune_steps):
         sparsity_target = (step + 1) * prune_fraction_each_step
         global_magnitude_prune(model, sparsity=sparsity_target)
-        sparsity = compute_sparsity(model)
+        masks = build_masks(model)
 
         # fine-tune
         optimizer = torch.optim.SGD(model.parameters(), lr=lr, momentum=0.9)
@@ -96,7 +113,9 @@ def iterative_prune_and_finetune(
                 loss = criterion(logits, y)
                 loss.backward()
                 optimizer.step()
+                apply_masks(masks)
 
+        sparsity = compute_sparsity(model)
         val_loss, val_acc = evaluate(model, test_loader, device)
         print(f"[Step {step+1}] sparsity={sparsity:.3f}, val_acc={val_acc*100:.2f}%")
         history.append({"step": step + 1, "sparsity": sparsity, "val_acc": val_acc})
