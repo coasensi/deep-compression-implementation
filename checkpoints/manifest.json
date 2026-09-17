@@ -1,0 +1,140 @@
+{
+  "checkpoints": [
+    {
+      "path": "step_00_baseline.pth",
+      "prune_step": 0,
+      "sparsity_target": 0.0,
+      "sparsity_actual": 0.0,
+      "val_acc": 0.9828,
+      "val_loss": 0.057029581125825644
+    },
+    {
+      "path": "step_01.pth",
+      "prune_step": 1,
+      "sparsity_target": 0.09,
+      "sparsity_actual": 0.08997510749038244,
+      "val_acc": 0.9904,
+      "val_loss": 0.02998391732450109
+    },
+    {
+      "path": "step_02.pth",
+      "prune_step": 2,
+      "sparsity_target": 0.18,
+      "sparsity_actual": 0.17997284453496265,
+      "val_acc": 0.9905,
+      "val_loss": 0.030019139063649346
+    },
+    {
+      "path": "step_03.pth",
+      "prune_step": 3,
+      "sparsity_target": 0.27,
+      "sparsity_actual": 0.2699705815795429,
+      "val_acc": 0.991,
+      "val_loss": 0.029250855247862636
+    },
+    {
+      "path": "step_04.pth",
+      "prune_step": 4,
+      "sparsity_target": 0.36,
+      "sparsity_actual": 0.3599683186241231,
+      "val_acc": 0.9911,
+      "val_loss": 0.02968746035946533
+    },
+    {
+      "path": "step_05.pth",
+      "prune_step": 5,
+      "sparsity_target": 0.45,
+      "sparsity_actual": 0.44996605566870335,
+      "val_acc": 0.9906,
+      "val_loss": 0.029381670835567638
+    },
+    {
+      "path": "step_06.pth",
+      "prune_step": 6,
+      "sparsity_target": 0.54,
+      "sparsity_actual": 0.5399637927132835,
+      "val_acc": 0.9907,
+      "val_loss": 0.030482387471571566
+    },
+    {
+      "path": "step_07.pth",
+      "prune_step": 7,
+      "sparsity_target": 0.63,
+      "sparsity_actual": 0.6299615297578638,
+      "val_acc": 0.9903,
+      "val_loss": 0.03216385402046144
+    },
+    {
+      "path": "step_08.pth",
+      "prune_step": 8,
+      "sparsity_target": 0.72,
+      "sparsity_actual": 0.719959266802444,
+      "val_acc": 0.9898,
+      "val_loss": 0.03311453550672159
+    },
+    {
+      "path": "step_09.pth",
+      "prune_step": 9,
+      "sparsity_target": 0.81,
+      "sparsity_actual": 0.8099570038470242,
+      "val_acc": 0.9887,
+      "val_loss": 0.037842043670173735
+    },
+    {
+      "path": "step_10.pth",
+      "prune_step": 10,
+      "sparsity_target": 0.9,
+      "sparsity_actual": 0.8999773704458022,
+      "val_acc": 0.9848,
+      "val_loss": 0.053934891711175444
+    },
+    {
+      "path": "step_11.pth",
+      "prune_step": 11,
+      "sparsity_target": 0.93,
+      "sparsity_actual": 0.9299615297578637,
+      "val_acc": 0.9802,
+      "val_loss": 0.06656850365847349
+    },
+    {
+      "path": "step_12.pth",
+      "prune_step": 12,
+      "sparsity_target": 0.95,
+      "sparsity_actual": 0.9499660556687033,
+      "val_acc": 0.9758,
+      "val_loss": 0.08621392194926739
+    },
+    {
+      "path": "step_13.pth",
+      "prune_step": 13,
+      "sparsity_target": 0.97,
+      "sparsity_actual": 0.9699705815795429,
+      "val_acc": 0.9608,
+      "val_loss": 0.133739944639802
+    },
+    {
+      "path": "step_14.pth",
+      "prune_step": 14,
+      "sparsity_target": 0.98,
+      "sparsity_actual": 0.9799728445349627,
+      "val_acc": 0.9503,
+      "val_loss": 0.16552030859291553
+    },
+    {
+      "path": "step_15.pth",
+      "prune_step": 15,
+      "sparsity_target": 0.99,
+      "sparsity_actual": 0.9899751074903824,
+      "val_acc": 0.91,
+      "val_loss": 0.3044724557876587
+    },
+    {
+      "path": "step_16.pth",
+      "prune_step": 16,
+      "sparsity_target": 0.995,
+      "sparsity_actual": 0.9949762389680923,
+      "val_acc": 0.765,
+      "val_loss": 0.7361705535888672
+    }
+  ]
+}
