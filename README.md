@@ -1,3 +1,5 @@
+![Tests](https://github.com/coasensi/deep-compression-implementation/actions/workflows/tests.yml/badge.svg)
+
 Simple reproduction of the core ideas from *Deep Compression : Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding* (Han et al., 2015)
 
 goal : using pruning and quantization to make a trained neural network (considerably) smaller without significantly hurting accuracy
